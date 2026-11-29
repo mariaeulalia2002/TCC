@@ -66,7 +66,7 @@ As depressões interpretadas como \textit{pockmarks} foram diferenciadas em duas
 
 \section{Caracterização morfométrica dos depósitos}\label{sec:4-3}
 
-A caracterização morfométrica dos depósitos foi baseada na proposta de \citeonline{clare2018}, que estabelece parâmetros para a descrição quantitativa de movimentos de massa subaquáticos (Figura~\ref{fig:resultado-25}). A proposta foi adotada por permitir a comparação das dimensões e da geometria dos depósitos mapeados com base em um conjunto comum de parâmetros. Foram determinados, quando as feições apresentaram preservação e resolução sísmica suficientes, a profundidade do topo do depósito, o comprimento total (Lt), comprimento do eixo de transporte, a altura da cicatriz (Hs), a altura total de queda (Ht), a espessura máxima do depósito (Tdmax), as inclinações da escarpa (Ss) e do declive adjacente não deformado (S), Largura máxima mapeável (Wd) além de área, perímetro e volume preservado.
+A caracterização morfométrica dos depósitos foi baseada na proposta de \citeonline{clare2018}, que estabelece parâmetros para a descrição quantitativa de movimentos de massa subaquáticos (Figura~\ref{fig:resultado-25}). A proposta foi adotada por permitir a comparação das dimensões e da geometria dos depósitos mapeados com base em um conjunto comum de parâmetros. Foram determinados, quando as feições apresentaram preservação e resolução sísmica suficientes, a profundidade do topo do depósito, o comprimento total ($L_t$), o comprimento do eixo de transporte, a altura da cicatriz ($H_s$), a altura total de queda ($H_t$), a espessura máxima do depósito ($T_{d\mathrm{max}}$), as inclinações da escarpa ($S_s$) e do declive adjacente não deformado ($S$), a largura máxima mapeável ($W_d$), além da área, do perímetro e do volume preservado.
 
 Os procedimentos de interpretação sísmica, definição do eixo longitudinal, seleção dos perfis e extração das medidas foram adaptados às características geométricas e ao grau de preservação de cada depósito. Os parâmetros foram obtidos somente quando sua identificação apresentou confiança suficiente.
 
@@ -77,7 +77,7 @@ As medidas foram inicialmente obtidas em unidades horizontais métricas e em tem
   \includegraphics[width=1.03\textwidth,height=0.80\textheight,keepaspectratio]{figuras/google-docs/figura-25-representacao-esquematica-dos-parametros-morfome.png}
   \caption[Representação esquemática dos parâmetros morfométricos]{Representação esquemática dos parâmetros morfométricos: (A) movimento de massa frontalmente emergente; (B) movimento frontalmente confinado, ambos em seção; e (C) movimento de massa em planta.}
   \label{fig:resultado-25}
-  \FonteTCC{traduzido de \citeonline{clare2018}}
+  \FonteTCC{traduzido e adaptado de \citeonline{clare2018}}
 \end{figure}
 
 \subsection{Cálculo das espessuras}\label{sec:4-3-1}
@@ -203,43 +203,68 @@ A medida caracteriza, portanto, a superfície receptora imediatamente à frente 
 
 A conversão tempo--profundidade foi realizada para expressar as espessuras, os soterramentos, os desníveis e os volumes em unidades métricas. Foram utilizadas velocidades representativas dos intervalos sedimentares de cada evento, obtidas a partir de dados dos poços 1-BRSA-137-RJS e 1-BRSA-127-RJS, fornecidos pela Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP), e combinadas por ponderação pelo inverso da distância ao ponto central de cada depósito (Figura~\ref{fig:resultado-27}). A extração e a suavização dos dados do VSP, a construção das relações tempo--profundidade, o cálculo das velocidades equivalentes e ponderadas e também das medidas morfométricas convertidas foram realizados por rotinas em \textit{Python}, disponibilizadas no repositório indicado no Apêndice~\ref{ap:codigos}. As velocidades resultantes foram empregadas nas conversões descritas nesta seção. Os dados de entrada, os intervalos temporais, as velocidades equivalentes, as distâncias e os pesos empregados são apresentados no Apêndice~\ref{ap:distancias-velocidades}.
 
-As equações de conversão apresentadas nesta seção fundamentam-se na relação entre tempo duplo de percurso, velocidade de propagação e profundidade, cujo princípio foi descrito na Seção~\ref{sec:2-1} \cite{yilmaz2001}. Considerando propagação vertical, essa relação é expressa por (z=vt/2), em que v representa a velocidade média de propagação no percurso considerado e t, o tempo duplo em segundos. As Equações~\eqref{eq:acrescimo-twt}, \eqref{eq:velocidade-intervalar}, \eqref{eq:conversao-espessura}, \eqref{eq:conversao-agua} e \eqref{eq:profundidade-ponto} correspondem a rearranjos ou aplicações dessa relação aos intervalos sedimentares e à coluna d’água, com as respectivas conversões de unidades. A Equação~\eqref{eq:velocidade-ponderada} corresponde à ponderação das velocidades pelo inverso da distância, fundamentada separadamente na Seção~\ref{sec:4-3-8-2}.
+As equações de conversão apresentadas nesta seção fundamentam-se na relação entre tempo duplo de percurso, velocidade de propagação e profundidade, cujo princípio foi descrito na Seção~\ref{sec:2-1} \cite{yilmaz2001}. Considerando propagação vertical, essa relação é expressa por $z=vt/2$, em que $v$ representa a velocidade média de propagação no percurso considerado e $t$, o tempo duplo em segundos. As Equações~\eqref{eq:velocidade-intervalar}, \eqref{eq:twt-cumulativo}, \eqref{eq:acrescimo-twt}, \eqref{eq:conversao-espessura}, \eqref{eq:conversao-agua} e \eqref{eq:profundidade-ponto} correspondem a rearranjos ou aplicações dessa relação aos intervalos sedimentares e à coluna d’água, com as respectivas conversões de unidades. A Equação~\eqref{eq:velocidade-ponderada} corresponde à ponderação das velocidades pelo inverso da distância, fundamentada separadamente na Seção~\ref{sec:4-3-8-2}.
 
-\subsubsection{Obtenção das velocidades nos poços}\label{sec:4-3-8-1}
+\subsubsection{Obtenção das velocidades dos poços e dos eventos}\label{sec:4-3-8-1}
 
-As velocidades utilizadas na conversão tempo--profundidade foram estimadas a partir dos controles disponíveis nos poços 1-BRSA-137-RJS e 1-BRSA-127-RJS. No poço 1-BRSA-137-RJS, os canais de profundidade e tempo de percurso foram extraídos do arquivo DLIS por uma rotina em \textit{Python}. As velocidades intervalares foram calculadas entre registros consecutivos e associadas às profundidades médias dos respectivos intervalos.
+\paragraph{Obtenção das velocidades intervalares}
 
-Para considerar a posição dos eventos na coluna sedimentar, foram utilizados os tempos duplos médios do topo e da base de cada depósito, referenciados ao fundo marinho. O tempo médio da base foi obtido pela soma do tempo médio de soterramento do topo com a espessura temporal média do evento.
+As velocidades utilizadas na conversão tempo--profundidade foram estimadas a partir dos controles disponíveis nos poços 1-BRSA-137-RJS e 1-BRSA-127-RJS. No primeiro, os registros de profundidade e tempo de percurso do VSP foram extraídos do arquivo DLIS por meio de uma rotina em \textit{Python®}, enquanto, no segundo, foram utilizados os controles de tempo e profundidade disponíveis no relatório do poço.
 
-Para a conversão morfométrica, as velocidades intervalares do poço 1-BRSA-137-RJS foram suavizadas por média móvel ponderada de três registros consecutivos, atribuindo-se pesos de 0,25 aos registros adjacentes e de 0,50 ao registro central. Os valores inicial e final da série foram preservados. Esse procedimento foi adotado para reduzir oscilações locais e definir uma curva de velocidades para a construção da relação tempo--profundidade.
-
-Os valores originais e os resultados dos três procedimentos de suavização avaliados são apresentados na Tabela~\ref{tab:resultado-D-2}.
-
-Por meio de uma rotina em \textit{Python®}, disponibilizada no repositório indicado no Apêndice~\ref{ap:codigos}, as profundidades dos pontos de controle foram referenciadas ao fundo marinho. Entre o fundo marinho e o primeiro controle disponível, adotou-se como constante a velocidade mais rasa. A partir do primeiro controle, as velocidades foram interpoladas linearmente entre profundidades consecutivas. Para construir a relação cumulativa entre TWT e profundidade, o perfil do poço 1-BRSA-137-RJS foi discretizado com passo vertical de 0,01 m. Em cada incremento, utilizou-se a média das velocidades interpoladas em seus dois extremos. O acréscimo de tempo duplo de percurso foi calculado por:
-
-\begin{equation}
-  \Delta t_i=\frac{2000\,\Delta z_i}{\overline{v}_i},
-  \label{eq:acrescimo-twt}
-\end{equation}
-\equationdescription{Acréscimo de TWT no modelo de velocidade do poço 137}
-
-\noindent
-em que ΔTj é o acréscimo de TWT no intervalo j, em milissegundos; Δzj é a sua espessura , em metros; e vjé a média das velocidades nos dois extremos do intervalo. O fator 2000 contempla a conversão de segundos para milissegundos e o percurso de ida e volta da onda. Os acréscimos foram acumulados a partir do fundo marinho, estabelecendo a relação entre TWT e profundidade abaixo dessa superfície.
-
-No poço 1-BRSA-127-RJS, as velocidades intervalares foram calculadas a partir das diferenças de profundidade e dos tempos duplos correspondentes, obtidos no relatório do poço:
+Em ambos os poços, as velocidades intervalares foram calculadas a partir das diferenças entre profundidades e tempos duplos de percurso consecutivos \cite{carroll1988}:
 
 \begin{equation}
   v_{\mathrm{int}}=\frac{2000(z_2-z_1)}{t_2-t_1},
   \label{eq:velocidade-intervalar}
 \end{equation}
-\equationdescription{Velocidade intervalar no poço 127}
+\equationdescription{Velocidade intervalar entre controles consecutivos}
 
 \noindent
-em que z₁ e z₂ são as profundidades, em metros, e t₁ e t₂, os tempos duplos, em milissegundos. O fator 2000 incorpora a conversão de milissegundos para segundos e o percurso de ida e volta da onda. No intervalo entre 1.854 e 2.059 m, correspondente a aproximadamente 23--228 m abaixo do fundo marinho, os tempos de 2.425,68 e 2.693,94 ms forneceram uma velocidade intervalar de 1.528,4 m/s. Essa velocidade também foi adotada no trecho de aproximadamente 23 m entre o fundo marinho e o primeiro controle. Nos demais intervalos disponíveis, as velocidades foram consideradas constantes dentro de seus respectivos limites. A relação cumulativa entre TWT e profundidade foi construída pela soma dos tempos de percurso das camadas, calculados pela Equação~\eqref{eq:acrescimo-twt} a partir de suas espessuras e velocidades constantes, utilizando os controles apresentados na Tabela~\ref{tab:resultado-D-1}.
+em que $z_1$ e $z_2$ são as profundidades, em metros, e $t_1$ e $t_2$ são os tempos duplos de percurso, em milissegundos. O fator 2000 contempla a conversão de milissegundos para segundos e o percurso de ida e volta da onda.
 
-Para cada evento, os tempos duplos médios do topo e da base, referenciados ao fundo marinho, foram localizados nas relações cumulativas dos dois poços, obtendo-se as profundidades correspondentes por interpolação linear. A velocidade equivalente foi então calculada pela Equação~\eqref{eq:velocidade-intervalar}, a partir das diferenças de profundidade e de TWT entre esses limites. A seleção considerou a posição temporal dos eventos abaixo do fundo marinho, sem pressupor correlação de idade ou litologia entre os depósitos e os poços.
+No poço 1-BRSA-137-RJS, as velocidades intervalares foram associadas às profundidades médias dos respectivos intervalos e suavizadas, para a conversão morfométrica, por média móvel ponderada de três registros consecutivos, atribuindo-se pesos de 0,25 aos registros adjacentes e de 0,50 ao registro central. Os valores inicial e final da série foram preservados. Esse procedimento foi adotado para reduzir oscilações locais da curva de velocidades. Os valores originais e os resultados dos três procedimentos de suavização avaliados são apresentados na Tabela~\ref{tab:resultado-D-2}.
 
-O poço 3-BRSA-944A-RJS também foi avaliado, mas não integrou a estimativa central utilizada na conversão morfométrica. Os dados disponíveis, identificados nos registros como velocidades RMS, representavam um intervalo mais amplo e profundo, sem equivalência direta com os intervalos rasos selecionados nos demais poços.
+No poço 1-BRSA-127-RJS, as velocidades calculadas foram consideradas constantes dentro dos respectivos intervalos de profundidade. Os controles utilizados são apresentados na Tabela~\ref{tab:resultado-D-1}.
+
+\paragraph{Construção das relações cumulativas tempo--profundidade}
+
+Como os depósitos foram interpretados em tempo sísmico, foi necessário estabelecer relações entre TWT e profundidade coerentes com os modelos de velocidade adotados em cada poço, permitindo selecionar os intervalos correspondentes à posição dos eventos na coluna sedimentar.
+
+Para isso, as profundidades dos controles dos dois poços foram referenciadas ao fundo marinho. Entre o fundo marinho e o primeiro controle disponível, adotou-se como constante a velocidade mais rasa de cada poço.
+
+Considerando a propagação vertical da onda em um meio cuja velocidade varia com a profundidade, o tempo de percurso pode ser obtido pela integração do inverso da velocidade \cite{carroll1988}. Para o tempo duplo de percurso, expresso em milissegundos, essa relação é dada por:
+
+\begin{equation}
+  \operatorname{TWT}(z)=2000\int_{0}^{z}\frac{d\zeta}{v(\zeta)},
+  \label{eq:twt-cumulativo}
+\end{equation}
+\equationdescription{Relação cumulativa entre TWT e profundidade}
+
+\noindent
+em que $z$ é a profundidade abaixo do fundo marinho, em metros, e $v(\zeta)$ representa a velocidade de propagação da onda P ao longo do percurso sedimentar.
+
+No poço 1-BRSA-137-RJS, as velocidades suavizadas foram interpoladas linearmente entre profundidades consecutivas. Para aproximar numericamente a integral, o perfil foi discretizado em incrementos verticais de 0,01 m, utilizando-se, em cada incremento, a média das velocidades interpoladas em seus extremos.
+
+O acréscimo de tempo duplo de percurso foi calculado por:
+
+\begin{equation}
+  \Delta \operatorname{TWT}_i=\frac{2000\,\Delta z_i}{\overline{v}_i},
+  \label{eq:acrescimo-twt}
+\end{equation}
+\equationdescription{Acréscimo de TWT em cada incremento vertical}
+
+\noindent
+em que $\Delta \operatorname{TWT}_i$ é o acréscimo de TWT, em milissegundos; $\Delta z_i$ é a espessura do incremento, em metros; e $\overline{v}_i$ é a velocidade média entre seus extremos. Os incrementos temporais foram acumulados a partir do fundo marinho, permitindo aproximar numericamente a integral e estabelecer a relação cumulativa entre TWT e profundidade.
+
+No poço 1-BRSA-127-RJS, a relação cumulativa foi construída pelo mesmo princípio, somando-se diretamente os tempos de percurso dos intervalos, nos quais as velocidades foram mantidas constantes. No intervalo entre 1.854 e 2.059 m, correspondente a aproximadamente 23--228 m abaixo do fundo marinho, foi obtida uma velocidade intervalar de 1.528,4 m/s, também adotada no trecho entre o fundo marinho e o primeiro controle.
+
+\paragraph{Obtenção das velocidades equivalentes dos eventos}
+
+Para cada evento, foram utilizados os tempos duplos médios do topo e da base, referenciados ao fundo marinho. O tempo médio da base foi obtido pela soma do soterramento temporal médio do topo com a espessura temporal média do depósito.
+
+Esses tempos foram localizados nas relações cumulativas construídas para os dois poços, obtendo-se as profundidades correspondentes por interpolação linear. A velocidade equivalente do intervalo de cada evento foi calculada pela Equação~\eqref{eq:velocidade-intervalar}, utilizando as diferenças de tempo e profundidade entre esses limites.
+
+Dessa forma, foi obtida uma velocidade equivalente para cada evento em cada poço, considerando sua posição na coluna sedimentar, sem pressupor correlação de idade ou litologia entre os depósitos e os intervalos dos poços.
 
 \subsubsection{Ponderação pela distância aos depósitos}\label{sec:4-3-8-2}
 
@@ -309,11 +334,11 @@ A interpolação das superfícies e as velocidades utilizadas na conversão temp
 
 \paragraph{Repetibilidade da interpretação}
 
-A identificação manual de um refletor pode resultar em pequenas diferenças na posição temporal marcada quando a interpretação é repetida. A comparação entre interpretações sucessivas permite avaliar essa variabilidade, como exemplificado por Andrews \textit{et al.} (2024) na análise de medidas de falhas obtidas de dados sísmicos.
+A identificação manual de um refletor pode resultar em pequenas diferenças na posição temporal marcada quando a interpretação é repetida. A comparação entre interpretações sucessivas permite avaliar essa variabilidade, como exemplificado por \citeonline{andrews2024} na análise de medidas de falhas obtidas de dados sísmicos.
 
 Neste trabalho, a repetibilidade foi avaliada em 12 pontos distribuídos entre diferentes depósitos, profundidades e condições de imageamento. Em cada ponto, o mesmo intérprete identificou novamente o refletor na mesma posição de \textit{inline} e \textit{crossline}, mantendo os horizontes originais inalterados. Calculou-se, então, a diferença entre o tempo duplo marcado na segunda interpretação e aquele registrado na primeira.
 
-A média das diferenças foi de aproximadamente 0,15 ms, e seu desvio-padrão foi de aproximadamente 0,54 ms. Como cada diferença reúne a variabilidade de duas marcações, estimou-se a componente correspondente a uma única marcação dividindo esse desvio-padrão por 2, sob a hipótese de erros independentes e de igual variância nas duas interpretações \cite{taylor1997}:
+A média das diferenças foi de aproximadamente 0,15 ms, e o desvio-padrão amostral das 12 diferenças foi de aproximadamente 0,54 ms. Como cada diferença reúne a variabilidade de duas marcações, estimou-se a componente correspondente a uma única marcação dividindo esse desvio-padrão por $\sqrt{2}$, sob a hipótese de erros independentes e de igual variância nas duas interpretações \cite{taylor1997}:
 
 \begin{equation}
   u_{\mathrm{pick}}=\frac{s_d}{\sqrt{2}},
@@ -322,11 +347,11 @@ A média das diferenças foi de aproximadamente 0,15 ms, e seu desvio-padrão fo
 \equationdescription{Incerteza de repetibilidade da interpretação}
 
 \noindent
-em que sd é o desvio-padrão das diferenças entre as duas interpretações, em milissegundos. Nos cálculos, utilizou-se upick=0,54/2≈0,38184 ms, apresentado de forma arredondada como 0,4 ms.
+em que $s_d$ é o desvio-padrão das diferenças entre as duas interpretações, em milissegundos. Nos cálculos, utilizou-se $u_{\mathrm{pick}}=0,54/\sqrt{2}\approx0,38184$ ms, apresentado de forma arredondada como 0,4 ms.
 
 \paragraph{Interpolação das superfícies}
 
-A variância de krigagem expressa a variância de estimativa associada ao modelo geoestatístico \cite{isaaks1989}. Seu uso na avaliação da incerteza de superfícies sísmicas é exemplificado por Claprood \textit{et al.} (2011), que empregaram krigagem com tendência externa na conversão de horizontes para profundidade Neste trabalho, adotou-se a raiz quadrada de sua média em cada superfície de topo ou base como componente temporal representativa da interpolação:
+A variância de krigagem expressa a variância de estimativa associada ao modelo geoestatístico \cite{isaaks1989}. Seu uso na avaliação da incerteza de superfícies sísmicas é exemplificado por \citeonline{claprood2011}, que empregaram krigagem com tendência externa na conversão de horizontes para profundidade. Neste trabalho, adotou-se a raiz quadrada de sua média em cada superfície de topo ou base como componente temporal representativa da interpolação:
 
 \begin{equation}
   u_{\mathrm{interp},j}=\sqrt{K_j},
@@ -339,7 +364,7 @@ em que Kj é a variância média de krigagem da superfície j, em ms², e uinter
 
 \paragraph{Velocidade de conversão}
 
-A incerteza das velocidades utilizadas na conversão tempo--profundidade repercute nas profundidades estimadas dos horizontes sísmicos, como demonstrado por Michelioudakis \textit{et al. }(2018). A componente de incerteza de velocidade foi estimada pela dispersão ponderada das velocidades equivalentes dos poços em torno da velocidade adotada para cada evento. O cálculo baseou-se na definição de variância para distribuições discretas apresentada por \citeonline{illowsky2023}, utilizando, neste trabalho, os pesos normalizados pelo inverso da distância. Essa escolha permitiu representar a diferença entre os controles de velocidade disponíveis, preservando a influência relativa de cada poço empregada na conversão tempo--profundidade. A dispersão resultante foi adotada como componente operacional de incerteza da velocidade:
+A incerteza das velocidades utilizadas na conversão tempo--profundidade repercute nas profundidades estimadas dos horizontes sísmicos, como demonstrado por \citeonline{michelioudakis2018}. A componente de incerteza de velocidade foi estimada pela dispersão ponderada das velocidades equivalentes dos poços em torno da velocidade adotada para cada evento. O cálculo baseou-se na definição de variância para distribuições discretas apresentada por \citeonline{illowsky2023}, utilizando, neste trabalho, os pesos normalizados pelo inverso da distância. Essa escolha permitiu representar a diferença entre os controles de velocidade disponíveis, preservando a influência relativa de cada poço empregada na conversão tempo--profundidade. A dispersão resultante foi adotada como componente operacional de incerteza da velocidade:
 
 \begin{equation}
   u_v=\sqrt{\sum_i p_i(v_i-\overline{v}_e)^2},
