@@ -22,6 +22,7 @@ latex/*.out
 latex/*.run.xml
 latex/*.synctex.gz
 latex/*.toc
+latex/*.xdv
 latex/qa-area/
 latex/tcc-*.pdf
 latex/tcc-*.loe
