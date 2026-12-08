@@ -227,12 +227,11 @@
 }
 
 \newcommand{\imprimirfichacatalograficaModelo}{%
-  \clearpage\thispagestyle{empty}
-  \begin{center}
-    \textbf{FICHA CATALOGRÁFICA}
-  \end{center}
-  \vspace{1cm}
-  \noindent\textit{Substitua esta página pela ficha catalográfica emitida pelo sistema da Biblioteca Universitária da UFSC. Se a ficha for fornecida em PDF ou imagem, insira-a ocupando a área útil desta página.}
+  \includepdf[
+    pages=1,
+    fitpaper=true,
+    pagecommand={\thispagestyle{empty}}
+  ]{pre-textuais/ficha-catalografica.pdf}%
 }
 
 \newcommand{\imprimirfolhadeaprovacaoGeologia}{%
