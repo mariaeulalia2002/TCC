@@ -82,7 +82,7 @@ As medidas foram inicialmente obtidas em unidades horizontais métricas e em tem
 
 \subsection{Cálculo das espessuras}\label{sec:4-3-1}
 
-A espessura em tempo foi calculada na aba \textit{Operations} , do \textit{Petrel®}, subtraindo-se a superfície de base da superfície de topo. As superfícies utilizadas nas operações apresentavam valores negativos de TWT, tornando-se mais negativos com o aumento da profundidade.
+A espessura em tempo foi calculada na aba \textit{Operations} do \textit{Petrel®}, subtraindo-se a superfície de base da superfície de topo. As superfícies utilizadas nas operações apresentavam valores negativos de TWT, tornando-se mais negativos com o aumento da profundidade.
 
 \begin{equation}
   \Delta t(x,y)=t_{\mathrm{topo}}(x,y)-t_{\mathrm{base}}(x,y).
@@ -90,9 +90,9 @@ A espessura em tempo foi calculada na aba \textit{Operations} , do \textit{Petre
 \end{equation}
 \equationdescription{Espessura temporal da isócrona}
 
-O resultado corresponde a variação de espessura do depósito, expressa em milissegundos de TWT. Foram inspecionadas as células com valores negativos, que poderiam indicar cruzamento das superfícies, problemas de alinhamento ou interpolação em áreas marginais. A máscara e o mapeamento foram ajustados quando ocorreu a identificação de valores negativos predominantemente nas bordas, mantendo os cálculos restritos ao domínio válido.
+O resultado corresponde à variação de espessura do depósito, expressa em milissegundos de TWT. Foram inspecionadas as células com valores negativos, que poderiam indicar cruzamento das superfícies, problemas de alinhamento ou interpolação em áreas marginais. A máscara e o mapeamento foram ajustados quando ocorreu a identificação de valores negativos predominantemente nas bordas, mantendo os cálculos restritos ao domínio válido.
 
-Em seguida, as superfícies geradas foram exportadas em formato \textit{Surfer®} Binary \textit{Grid} (.grd) para o \textit{QGIS®}, onde foram extraídas estatísticas pela ferramenta Estatísticas Zonais, utilizando a máscara do depósito. Foram obtidos o número de células válidas, a soma, a média, a mediana, o desvio-padrão, os valores mínimo e máximo e a amplitude da espessura temporal. Também foram calculados contornos de mesma espessura temporal (isócronas) para cada superfície utilizando a ferramenta \textit{\textit{Raster}}- extrair contornos, também no \textit{QGIS}.
+Em seguida, as superfícies geradas foram exportadas em formato \textit{Surfer®} Binary \textit{Grid} (.grd) para o \textit{QGIS®}, onde foram extraídas estatísticas pela ferramenta Estatísticas Zonais, utilizando a máscara do depósito. Foram obtidos o número de células válidas, a soma, a média, a mediana, o desvio-padrão, os valores mínimo e máximo e a amplitude da espessura temporal. Também foram calculados contornos de mesma espessura temporal (isócronas) para cada superfície utilizando a ferramenta \textit{Raster} -- Extrair contornos, também no \textit{QGIS®}.
 
 \subsection{Área, volume e perímetro}\label{sec:4-3-2}
 
