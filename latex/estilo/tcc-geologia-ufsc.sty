@@ -183,7 +183,6 @@
 }
 
 \newcommand{\AssinaturaTCC}[3]{%
-  \vspace{2cm}
   \noindent\rule{9.5cm}{0.4pt}\\[-2pt]
   #1\\#2\ifstrempty{#3}{}{\\#3}\par
 }
@@ -192,7 +191,7 @@
   \begin{capa}
     \centering\OnehalfSpacing
     \includegraphics[width=3.45cm]{logo-ufsc.png}\par
-    \vspace{0.5cm}
+    \vspace{0.35cm}
     {\bfseries\MakeUppercase{\InstituicaoTCC}\par}
     {\MakeUppercase{\CentroTCC}\par}
     {\MakeUppercase{\DepartamentoTCC}\par}
@@ -241,15 +240,20 @@
     \vspace{0.65cm}
     {\bfseries\MakeUppercase{\TituloAprovacaoTCC}\par}
     \vspace{0.65cm}
-    Este Trabalho de Conclusão de Curso foi julgado adequado para a obtenção do título de \GrauTCC\ e aprovado em sua forma final pelo Curso de Graduação em Geologia da Universidade Federal de Santa Catarina.\par
+    \parbox{\textwidth}{\justifying Este Trabalho de Conclusão de Curso foi julgado adequado para a obtenção do título de \GrauTCC\ e aprovado em sua forma final pelo Curso de Graduação em Geologia da Universidade Federal de Santa Catarina.}\par
     \vspace{0.35cm}
     \CidadeTCC, \DataDefesaTCC.\par
+    \vfill
     \AssinaturaTCC{\CoordenadorTCC}{Coordenadora do Curso}{}
-    \vspace{0.35cm}
+    \vspace{0.5cm}
     {\bfseries Banca examinadora\par}
+    \vfill
     \AssinaturaTCC{\OrientadorTCC}{Orientador}{}
+    \vfill
     \AssinaturaTCC{\MembroUmTCC}{\InstituicaoMembroUm}{}
+    \vfill
     \AssinaturaTCC{\MembroDoisTCC}{\InstituicaoMembroDois}{}
+    \vspace{0.5cm}
   \end{folhadeaprovacao}
 }
 
